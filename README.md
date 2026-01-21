@@ -1,64 +1,125 @@
-# 📁 Archivista
+# FairStock
 
-**Archivista** is a lightweight **artifacts management system** designed for businesses that need to efficiently track, store, and manage various types of artifacts—documents, files, records, and more. This project is developed primarily for **testing, learning, and practicing** full-stack development with a modern and clean design.
-
----
-
-## ✨ Features
-
-- 🔐 Secure and organized artifact storage
-- 🏢 Tailored for different business use cases
-- 🎨 Clean, intuitive UI
-- 🔄 Real-time synchronization between client and server
-- ⚙️ Modular architecture for easy future expansion
+FairStock is a full-stack web application built with **React (JSX)** on the frontend and **Node.js + TypeScript** on the backend.  
+It uses **Prisma ORM** with a **MariaDB/MySQL** database and **JWT authentication**.
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
-- **Frontend:** React Native </br>
-  Cross-platform mobile interface for artifact access and management
+### Frontend
+- React (JSX)
+- Vite / CRA
+- Fetch API or Axios
 
-- **Backend:** .NET Web API </br>
-  RESTful API handling business logic, authentication, and communication with the database
-
-- **Database:** PostgreSQL </br>
-  Reliable, scalable relational database for storing artifact metadata and user data
-
----
-
-## 💡 How It Works
-
-1. **Businesses onboard** by registering through the mobile app.
-2. **Users upload, view, and manage artifacts** based on their roles and permissions.
-3. The **.NET Web API** handles all requests and securely interfaces with the **PostgreSQL** database.
-4. Artifacts are organized and searchable, providing a fast and user-friendly experience.
-5. Designed with a **clean mobile UI** for accessibility on the go.
+### Backend
+- Node.js
+- TypeScript
+- Express
+- Prisma ORM
+- MariaDB / MySQL
+- JSON Web Tokens (JWT)
 
 ---
 
-## 📌 Project Purpose
+## Prerequisites
 
-This project is built for **educational and experimental purposes**, showcasing the integration of mobile, backend, and database layers. It serves as a strong foundation for more complex enterprise solutions or as a reference for learning full-stack development.
+Make sure the following are installed:
 
+- Node.js **v18+**
+- npm or yarn
+- MariaDB or MySQL
+- Git
+
+Check versions:
+
+```bash
+node -v
+npm -v
+mysql --version
+
+DATABASE_URL="mysql://root:Password@localhost:3306/Database_name"
+DATABASE_USER="root"
+DATABASE_PASSWORD=""
+DATABASE_NAME="FairStock"
+DATABASE_HOST="localhost"
+DATABASE_PORT=3306
+JWT_SECRET=JWTToken
+JWT_EXPIRES_IN=7d
+PORT=3001
+```
+Database Setup (Prisma)
+
+# From the backend directory:
+
+- npm install
+
+
+# Generate Prisma client:
+
+- npx prisma generate
+
+
+# If using migrations:
+
+- npx prisma migrate dev
+
+
+# If the database already exists:
+
+- npx prisma db pull
+  
+# Running Backend
+- npm run dev
+
+# Running Frontend
+- npm install
+- npm run dev
 ---
+# Common Issues
+- Database Connection Error
 
-## 📷 Screenshots
+# Error example:
 
-<img width="1840" alt="Screenshot 2025-06-26 at 8 49 34" src="https://github.com/user-attachments/assets/ef9e23fe-c52b-45c9-b9c1-d1a99d811609" />
-<img width="1728" alt="Screenshot 2025-06-26 at 8 52 04" src="https://github.com/user-attachments/assets/7b1dfabf-aa7b-4d92-8f7a-9d8993a244c8" />
-<img width="884" alt="Screenshot 2025-06-26 at 8 54 14" src="https://github.com/user-attachments/assets/d8bd3f24-fe7b-4a70-b64a-2c54fef20ccf" />
+- Access denied for user ''@'localhost'
 
 
----
+# Fix:
 
-## 🚀 Getting Started
+- Check DATABASE_URL in backend/.env
 
-_Coming soon..._  
+- Ensure MariaDB/MySQL is running
 
----
+- Verify credentials using MySQL CLI
 
-## 📄 License
+# Prisma Client Errors
 
-This project is open-source and available for learning and experimentation.
+Run:
 
+- npx prisma generate
+
+# Environment Variables Not Loading
+
+- Ensure this line exists in backend/src/lib/prisma.ts:
+
+- import 'dotenv/config';
+
+Recommended Run Order
+
+1. Start the database
+
+2. Start the backend server
+
+3. Start the frontend application
+
+4. Open the frontend in the browser
+
+# Notes for Contributors
+
+- Always start the backend first
+
+# Ensure the database is running before login/signup
+
+- Do not commit .env files
+
+- Re-run Prisma generate after schema changes
